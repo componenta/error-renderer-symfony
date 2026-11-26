@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Componenta\Error\Renderer\Symfony\Tests\Renderer;
 
+use Componenta\Error\ErrorOccurrence;
 use Componenta\Error\Context\CliContext;
 use Componenta\Error\Renderer\SymfonyRenderer;
 use PHPUnit\Framework\Attributes\TestDox;
@@ -18,7 +19,7 @@ final class SymfonyRendererTest extends TestCase
         $renderer = new SymfonyRenderer(debug: true);
         $exception = new RuntimeException('Symfony renderer test');
 
-        $output = $renderer->render($exception, CliContext::fromArgv());
+        $output = $renderer->render(new ErrorOccurrence($exception, 'ERR-test'), CliContext::fromArgv());
         self::assertSame('text/html; charset=utf-8', $output->contentType);
         self::assertSame($output->content, (string) $output);
 
