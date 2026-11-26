@@ -19,8 +19,10 @@ final class SymfonyRendererTest extends TestCase
         $exception = new RuntimeException('Symfony renderer test');
 
         $output = $renderer->render($exception, CliContext::fromArgv());
+        self::assertSame('text/html; charset=utf-8', $output->contentType);
+        self::assertSame($output->content, (string) $output);
 
-        self::assertStringContainsString('<!DOCTYPE html>', $output);
-        self::assertStringContainsString('Symfony renderer test', $output);
+        self::assertStringContainsString('<!DOCTYPE html>', $output->content);
+        self::assertStringContainsString('Symfony renderer test', $output->content);
     }
 }

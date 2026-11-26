@@ -14,7 +14,9 @@ composer require componenta/error-renderer-symfony
 use Componenta\Error\Renderer\SymfonyRenderer;
 
 $renderer = new SymfonyRenderer();
-$html = $renderer->render($exception, $context);
+$result = $renderer->render($exception, $context);
+$html = (string) $result;
+$contentType = $result->contentType;
 ```
 
 `SymfonyRenderer` поддерживает любую переданную пару исключения и контекста. Выбирайте его явно или добавляйте в составной рендерер, если приложению нужны HTML-страницы Symfony.
@@ -27,3 +29,5 @@ $html = $renderer->render($exception, $context);
 
 - [`componenta/error-handler`](../error-handler/README.ru.md) определяет `ErrorRendererInterface`.
 - [`componenta/error-handler-app`](../error-handler-app/README.ru.md) настраивает рендереры приложения и слушатели ошибок.
+
+Метод `render()` возвращает объект `RenderedError` из ядра с полями `content`, `contentType` и преобразованием в строку. Требуется Error Handler 2.

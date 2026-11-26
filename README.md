@@ -14,7 +14,9 @@ composer require componenta/error-renderer-symfony
 use Componenta\Error\Renderer\SymfonyRenderer;
 
 $renderer = new SymfonyRenderer();
-$html = $renderer->render($exception, $context);
+$result = $renderer->render($exception, $context);
+$html = (string) $result;
+$contentType = $result->contentType;
 ```
 
 `SymfonyRenderer` always supports the passed exception/context pair. Select it explicitly or place it in a composite renderer when an application wants Symfony HTML pages.
@@ -27,3 +29,5 @@ This package only renders error output. It does not decide whether an exception 
 
 - [`componenta/error-handler`](../error-handler/README.md) defines `ErrorRendererInterface`.
 - [`componenta/error-handler-app`](../error-handler-app/README.md) configures application renderers and error listeners.
+
+`render()` returns the core `RenderedError` value, with `content`, `contentType`, and explicit string conversion. Requires Error Handler 2.

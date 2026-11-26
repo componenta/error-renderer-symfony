@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace Componenta\Error\Renderer;
 
 use Componenta\Error\ErrorContextInterface;
-use Componenta\Error\Renderer\ErrorRendererInterface;
 use Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer;
-use Symfony\Component\ErrorHandler\Exception\FlattenException;
 use Throwable;
 
 /**
@@ -16,7 +14,7 @@ use Throwable;
  * Renders exceptions using Symfony's HtmlErrorRenderer with
  * beautiful debug pages including stack traces and code snippets.
  */
-readonly class SymfonyRenderer implements HttpErrorRendererInterface
+readonly class SymfonyRenderer implements ErrorRendererInterface
 {
     /**
      * Create Symfony renderer
@@ -37,9 +35,9 @@ readonly class SymfonyRenderer implements HttpErrorRendererInterface
      *
      * @param Throwable $exception Exception to render
      * @param ErrorContextInterface $context Context information
-     * @return string Rendered HTML output
+     * @return RenderedError Rendered HTML content and media type
      */
-    public function render(Throwable $exception, ErrorContextInterface $context): string
+    public function render(Throwable $exception, ErrorContextInterface $context): RenderedError
     {
         $renderer = new HtmlErrorRenderer(
             $this->debug,
@@ -47,7 +45,10 @@ readonly class SymfonyRenderer implements HttpErrorRendererInterface
             $this->fileLinkFormat,
         );
 
-        return $renderer->render($exception)->getAsString();
+        return new RenderedError(
+            $renderer->render($exception)->getAsString(),
+            'text/html; charset=' . strtolower($this->charset),
+        );
     }
 
     /**
@@ -60,10 +61,5 @@ readonly class SymfonyRenderer implements HttpErrorRendererInterface
     public function supports(Throwable $exception, ErrorContextInterface $context): bool
     {
         return true;
-    }
-
-    public function renderHttp(Throwable $exception, \Componenta\Error\Context\HttpErrorContextInterface $context): RenderedError
-    {
-        return new RenderedError($this->render($exception, $context), 'text/html; charset=' . strtolower($this->charset));
     }
 }

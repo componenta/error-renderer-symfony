@@ -16,8 +16,9 @@ final class HttpRepresentationTest extends TestCase
     {
         $renderer = new SymfonyRenderer();
         $context = new HttpContext(new ServerRequest('GET', '/', ['Accept' => 'application/json']));
-        $result = $renderer->renderHttp(new RuntimeException('rendering test'), $context);
+        $result = $renderer->render(new RuntimeException('rendering test'), $context);
         self::assertSame('text/html; charset=utf-8', $result->contentType);
-        self::assertNotEmpty($result->body);
+        self::assertNotEmpty($result->content);
+        self::assertSame($result->content, (string) $result);
     }
 }
