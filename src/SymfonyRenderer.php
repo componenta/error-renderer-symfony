@@ -16,7 +16,7 @@ use Throwable;
  * Renders exceptions using Symfony's HtmlErrorRenderer with
  * beautiful debug pages including stack traces and code snippets.
  */
-readonly class SymfonyRenderer implements ErrorRendererInterface
+readonly class SymfonyRenderer implements HttpErrorRendererInterface
 {
     /**
      * Create Symfony renderer
@@ -60,5 +60,10 @@ readonly class SymfonyRenderer implements ErrorRendererInterface
     public function supports(Throwable $exception, ErrorContextInterface $context): bool
     {
         return true;
+    }
+
+    public function renderHttp(Throwable $exception, \Componenta\Error\Context\HttpErrorContextInterface $context): RenderedError
+    {
+        return new RenderedError($this->render($exception, $context), 'text/html; charset=' . $this->charset);
     }
 }
