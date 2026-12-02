@@ -22,6 +22,8 @@ $contentType = $result->contentType;
 
 `SymfonyRenderer` always supports the passed exception/context pair. Select it explicitly or place it in a composite renderer when an application wants Symfony HTML pages.
 
+Production HTTP pages use the status resolved by Error Handler. Debug pages retain Symfony's complete diagnostic HTML and its own status derived from the exception. An empty `charset` uses PHP's current `default_charset`, with UTF-8 as the fallback.
+
 ## Boundary
 
 This package only renders error output. It does not decide whether an exception is reportable and does not emit HTTP responses.
