@@ -33,4 +33,4 @@ Production HTTP-страница использует статус, опреде
 - [`componenta/error-handler`](../error-handler/README.ru.md) определяет `ErrorRendererInterface`.
 - [`componenta/error-handler-app`](../error-handler-app/README.ru.md) настраивает рендереры приложения и слушатели ошибок.
 
-Метод `render()` возвращает объект `RenderedError` из ядра с полями `content`, `contentType` и преобразованием в строку. Требуется Error Handler 2.
+Метод `render()` возвращает объект `RenderedError` из ядра с полями `content`, `contentType` и преобразованием в строку. Для изоляции вывода адаптер использует `RenderBuffer` из `componenta/error-handler ^2.1`.

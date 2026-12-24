@@ -33,4 +33,4 @@ This package only renders error output. It does not decide whether an exception 
 - [`componenta/error-handler`](../error-handler/README.md) defines `ErrorRendererInterface`.
 - [`componenta/error-handler-app`](../error-handler-app/README.md) configures application renderers and error listeners.
 
-`render()` returns the core `RenderedError` value, with `content`, `contentType`, and explicit string conversion. Requires Error Handler 2.
+`render()` returns the core `RenderedError` value, with `content`, `contentType`, and explicit string conversion. The adapter uses `RenderBuffer` from `componenta/error-handler ^2.1` to isolate output during rendering.

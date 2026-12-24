@@ -54,28 +54,11 @@ readonly class SymfonyRenderer implements ErrorRendererInterface
             ? $context->getAttribute(ErrorContextAttribute::HTTP_STATUS_CODE, null)
             : null;
 
-        $bufferLevel = ob_get_level();
-        try {
-            $html = is_int($status) && $status >= 400 && $status <= 599
+        $html = RenderBuffer::capture(static function () use ($renderer, $error, $status): string {
+            return is_int($status) && $status >= 400 && $status <= 599
                 ? self::renderResolvedStatus($renderer, $error->exception, $status)
                 : $renderer->render($error->exception)->getAsString();
-            if (ob_get_level() !== $bufferLevel) {
-                throw new RuntimeException('Unexpected Symfony output buffer state.');
-            }
-        } catch (Throwable $failure) {
-            while (ob_get_level() > $bufferLevel) {
-                $currentLevel = ob_get_level();
-                try {
-                    @ob_end_clean();
-                } catch (Throwable) { // @phpstan-ignore catch.neverThrown (PHP invokes the user output handler here.)
-                    // Preserve the rendering failure if an output handler also fails.
-                }
-                if (ob_get_level() >= $currentLevel) {
-                    break;
-                }
-            }
-            throw $failure;
-        }
+        }, 'Symfony');
 
         return new RenderedError($html, 'text/html; charset=' . strtolower($charset));
     }
